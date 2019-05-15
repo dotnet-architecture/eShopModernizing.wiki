@@ -20,6 +20,25 @@ First, you'll need to create an Azure App Services Web App. In the Azure Portal,
 
 **Note:** In order to use a Windows Container for an eShopModernizing app you'll need to select at least a PC3 option. This app includes the SQL Server container image, which alone is about 15 GB, and also includes the ASP.NET container image, which is about 14 GB. The PC2 option has a maximum total size of 19 GB, and will result in an error if it is used.
 
+Click 'Next: Docker >`.
+
+![image](https://user-images.githubusercontent.com/1899987/57740862-e370e500-7687-11e9-875d-c575603d2072.png)
+
+Configure Docker as follows:
+
+- Image Source: Docker Hub
+- Access Type: Public
+- Image and tag: eshop/modernizedmvc:master
+
+Click 'Review and Create'.
+
+![image](https://user-images.githubusercontent.com/1899987/57740873-f84d7880-7687-11e9-853e-ddc92feca752.png)
+
+Review the options, which should be similar to those shown in the image above.
+
+Click 'Create'. The deployment will commence, and in a few moments you should see a confirmation that the container is deployed and starting up.
+
+![image](https://user-images.githubusercontent.com/1899987/57740909-1c10be80-7688-11e9-9bbf-9588662ceeac.png)
 
 
 
