@@ -40,6 +40,20 @@ Click 'Create'. The deployment will commence, and in a few moments you should se
 
 ![image](https://user-images.githubusercontent.com/1899987/57740909-1c10be80-7688-11e9-9bbf-9588662ceeac.png)
 
+Click 'Go to resource' and you'll be taken to the resource's overview in the Azure Portal.
+
+![image](https://user-images.githubusercontent.com/1899987/57741254-02707680-768a-11e9-9ebd-7cca36472226.png)
+
+Click 'Browse' to navigate to the site. It may still be starting, in which case you'll see a screen like this one:
+
+![image](https://user-images.githubusercontent.com/1899987/57741218-c1786200-7689-11e9-82e2-9619578d047f.png)
+
+To review the app's configuration and its current status, click on `Container settings` in the Azure Portal for the app service:
+
+![image](https://user-images.githubusercontent.com/1899987/57741312-49f70280-768a-11e9-9091-aaf9064b09cc.png)
+
+
+
 
 
 
