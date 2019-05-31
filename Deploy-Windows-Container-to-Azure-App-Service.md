@@ -64,6 +64,12 @@ Once the app is up and running, you should see something like this:
 
 The instructions for publishing the modernized Web Forms and WCF applications are similar to those shown above for the ModernizedMVC app. The most important difference is obviously the name of the image to use. When you configure Docker's *Image and tag* setting, use `eshop/modernizedwebforms:master` for Web Forms and `eshop/wcfservice:master` for the WCF service (that the Windows Forms application communicates with over HTTP).
 
+Once deployed, the modernized Web Forms app should look like this:
 
+![image](https://user-images.githubusercontent.com/782127/58737894-5a6ce400-83d1-11e9-992d-2cbcea6192f5.png)
+
+and the WCF Service should look like this (navigate to `/CatalogService.svc`):
+
+![image](https://user-images.githubusercontent.com/782127/58737945-94d68100-83d1-11e9-8300-a5223ce03ea8.png)
 
 
