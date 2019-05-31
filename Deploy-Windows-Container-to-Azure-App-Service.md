@@ -8,7 +8,7 @@ This walkthrough shows you how to create a new Azure Web App for Containers and 
 
 ## Instructions
 
-First, you'll need to create an Azure App Services Web App. In the Azure Portal, add a new "App Services" resource (you can search for this term in the add dialog). Fill out the form as shown here:
+First, you'll need an Azure account. [Create a free account now](https://azure.microsoft.com/en-us/free/) if necessary. Next, create an Azure App Services Web App. In the Azure Portal, add a new "App Services" resource (you can search for this term in the add dialog). Fill out the form as shown here:
 
 ![image](https://user-images.githubusercontent.com/1899987/57740820-aefd2900-7687-11e9-927d-9893d4745755.png)
 
