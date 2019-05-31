@@ -8,8 +8,6 @@
   * [Deploying your Windows Containers based app into Azure VMs (Including CI CD)](./06.-Deploying-your-Windows-Containers-based-app-into-Azure-VMs-(Including-CI-CD))
   * [Deploying into local Kubernetes in Windows 10 and Docker for Windows development environment](./04.-Deploying-into-local-Kubernetes-in-Windows-10-and-Docker-for-Windows-development-environment)
   * [How to deploy your Windows Containers based apps into Kubernetes in Azure Container Service (Including CI CD)](./04.-How-to-deploy-your-Windows-Containers-based-apps-into-Kubernetes-in-Azure-Container-Service-(Including-CI-CD))
-  * [How to deploy your Windows Containers based apps into Azure Service Fabric (Including CI CD)](./05.-How-to-deploy-your-Windows-Containers-based-apps-into-Azure-Service-Fabric-(Including-CI-CD))
-    * [Quick procedure to create a Secure Service Fabric cluster in Azure using PowerShell](05.1-Quick-procedure-to-create-a-Secure-Service-Fabric-cluster-in-Azure-using-PowerShell)
   * [How to add authentication authorization with Azure Active Directory](./09.-How-to-add-authentication-authorization-with-Azure-Active-Directory)
   * [How to migrate the SQL database to Azure with the Azure Database Migration Service](./10.-How-to-migrate-the-SQL-database-to-Azure-with-the-Azure-Database-Migration-Service)
   * [Using Application Insights in eShopOnContainers](./14.-Using-Application-Insights-in-eShopOnContainers)
