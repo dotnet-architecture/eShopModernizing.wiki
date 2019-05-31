@@ -52,6 +52,14 @@ To review the app's configuration and its current status, click on `Container se
 
 ![image](https://user-images.githubusercontent.com/1899987/57741312-49f70280-768a-11e9-9091-aaf9064b09cc.png)
 
+Refresh and scroll down through the logs to see the progress as the container is downloaded and configured. Also, turn on Continuous Deployment if you'd like to have the container automatically updated any time a new version is published to the registry. Here you can see CD is enabled, and Azure is successfully swapping the new container with the old one, as noted in the logs:
+
+![image](https://user-images.githubusercontent.com/782127/58737392-563fc700-83cf-11e9-85dc-0c9af3fd7a59.png)
+
+Once the app is up and running, you should see something like this:
+
+![image](https://user-images.githubusercontent.com/782127/58737306-052fd300-83cf-11e9-8581-24ce6829a65c.png)
+
 
 
 
