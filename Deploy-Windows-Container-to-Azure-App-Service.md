@@ -50,7 +50,7 @@ Click 'Browse' to navigate to the site. It may still be starting, in which case 
 
 To review the app's configuration and its current status, click on `Container settings` in the Azure Portal for the app service:
 
-![image](https://user-images.githubusercontent.com/1899987/57741312-49f70280-768a-11e9-9091-aaf9064b09cc.png)
+[![image](https://user-images.githubusercontent.com/1899987/57741312-49f70280-768a-11e9-9091-aaf9064b09cc.png)](https://user-images.githubusercontent.com/1899987/57741312-49f70280-768a-11e9-9091-aaf9064b09cc.png)
 
 Refresh and scroll down through the logs to see the progress as the container is downloaded and configured. Also, turn on Continuous Deployment if you'd like to have the container automatically updated any time a new version is published to the registry. Here you can see CD is enabled, and Azure is successfully swapping the new container with the old one, as noted in the logs:
 
