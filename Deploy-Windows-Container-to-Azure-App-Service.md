@@ -1,6 +1,6 @@
 ## Overview
 
-Azure Web App for Containers provides a very simple way to deploy containerized applications on Windows (or Linux). This fully-managed platform eases infrastructure maintenance and supports built-in auto scaling and load balancing.
+[Azure Web App for Containers](https://azure.microsoft.com/en-us/services/app-service/containers/) provides a very simple way to deploy containerized applications on Windows (or Linux). This fully-managed platform eases infrastructure maintenance and supports built-in auto scaling and load balancing.
 
 ## Goals for this walkthrough
 
