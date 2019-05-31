@@ -3,6 +3,7 @@
   * [Tour on the "legacy" ASP.NET web apps to modernize](./01.-Tour-on-the-ASP.NET-MVC-and-WebForms-apps-implementation-code)
   * [How to containerize the .NET Framework web apps with Windows Containers and Docker](./02.-How-to-containerize-the-.NET-Framework-web-apps-with-Windows-Containers-and-Docker)
   * [Publishing your Windows Container images into a Docker Registry](./03.-Publishing-your-Windows-Container-images-into-a-Docker-Registry)
+  * [Deploying the Apps to Azure Web Apps for Containers](./Deploy-Windows-Container-to-Azure-App-Service)
   * [Deploying the Apps to ACI (Azure Container Instances)](./05.-Deploying-the-Apps-to-ACI-(Azure-Container-Instances))
   * [Deploying your Windows Containers based app into Azure VMs (Including CI CD)](./06.-Deploying-your-Windows-Containers-based-app-into-Azure-VMs-(Including-CI-CD))
   * [Deploying into local Kubernetes in Windows 10 and Docker for Windows development environment](./04.-Deploying-into-local-Kubernetes-in-Windows-10-and-Docker-for-Windows-development-environment)
