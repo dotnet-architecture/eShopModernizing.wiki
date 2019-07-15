@@ -334,7 +334,7 @@ Search for and install Microsoft.ApplicationInsights.Log4NetAppender and log4net
 
 ![image](./assets/lift-and-shift-workshop/logging_appInsights_manageNuGetPackages_package2.png)
 
-Run the website again and navigate through it to generate new log file entries.  Then, navigate to the Azure Portal and open the Blob Storage account and view your log file entries.  Once done, head over to your AppInsights instance and review your data under the Performance blade.  Note that aggregated details will take several minutes before they’re available in the portal. 
+Publish the website again and navigate through it to generate new log file entries.  Then, navigate to the Azure Portal and open the Blob Storage account and view your log file entries.  Once done, head over to your AppInsights instance and review your data under the Performance blade.  Note that aggregated details will take several minutes before they’re available in the portal. 
 
 ![image](./assets/lift-and-shift-workshop/logging_appInsights_sampleResults1.png)
 
@@ -407,7 +407,7 @@ Launch the website and your Session state is now offloaded to Azure Cache for Re
 ## Managed Identity
 
 > This sample is intended to showcase a possible use of Managed Identity. There are [plans](https://devblogs.microsoft.com/dotnet/introducing-the-new-microsoftdatasqlclient/) to incorporate Managed Identity into SqlClient which will simplify some of these steps. A couple caveats to keep in mind:
-> - This sets the application up to be an admin on the SQL server. In order to follow security best practices see the discussion [https://docs.microsoft.com/en-us/azure/app-service/app-service-web-tutorial-connect-msi#grant-database-access-to-identity](here). These directions require collaboration with an AD admin to set up the security groups, so it is out of scope for this walkthrough.
+> - This sets the application up to be an admin on the SQL server. In order to follow security best practices see the discussion [here](https://docs.microsoft.com/en-us/azure/app-service/app-service-web-tutorial-connect-msi#grant-database-access-to-identity). These directions require collaboration with an AD admin to set up the security groups, so it is out of scope for this walkthrough.
 > - In order to set the access token we must manage the `SqlConnection` object manually for each DbContext instance. This may not be desired in production where SQL connections may be pooled.
 > - Retrieving the access token is an async operation, which must be resolved in a synchronous way due to `DbContext` design. The token is cached so most of the time it will not cause issues, but there is the chance of a deadlock due to the mixture of async and syncronous code.
 
