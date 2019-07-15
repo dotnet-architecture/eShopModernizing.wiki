@@ -13,10 +13,25 @@ The following section is supplementary and may require elevated permissions with
 
 - [Managed Identity](#managed-identity)
 
+## Run the Legacy application
+
+This walkthrough will focus on the  `eShopLegacyWebForms`  application. Before continuing, please ensure this opens and runs without error. If Visual Studio notifies you that there are missing prerequisites, please install them. If running the application ends up with a yellow screen of death similar to:
+
+```
+Could not find a part of the path '[path]\eShopLegacyWebForms\bin\roslyn\csc.exe'
+```
+
+Open the NuGet Package Manager Console (`Tools->NuGet Package Manager->Package Manager Console`) and run the following:
+
+```
+Update-Package -reinstall
+```
+
 
 ## Initial Setup
 
 In order to walkthrough the process of migrating an ASP.NET application to Azure AppSevice, we will be using the eShopModernizing project available on GitHub. This project has a sample of a WCF, ASP.NET WebForms, and ASP.NET MVC project with a before (marked as legacy) and after (marked as modernized). We will focus on modernizing the WebForms in the walkthrough, but the sample has both of the ASP.NET applications updated to use the more cloud ready patterns discussed in the walkthrough. 
+
 
 For this part of the workshop, we will be using the Azure CLI from the Azure Cloud Shell to provision resources.  Log into the Azure Portal and open the Azure Cloud shell and choose Bash to begin.   
 
@@ -92,9 +107,9 @@ In this walkthrough, we will look at updating the .NET configuration system to t
 
 ### Background 
 
-Configuration is central to customizing many applications. This allows setting connection strings or options in a way that does not require recompiling the application. Benefits of this include being able to change behavior in a production environment, or having different settings depending on the runtime environment, such as region deployment or testing slots. In .NET Framework applications, the built in and most common mechanism to customize an application is via the ConfigurationManager type. These are often set in the app.config file for desktop applications or web.config for ASP.NET applications. Historically, this was the only source that the ConfigurationManager knew about; however, with the release of .NET 4.7.1, it was updated to know about an extensible mechanism called ConfigurationBuilders that allow for composition of configuration sources. 
+Configuration is central to customizing many applications. This allows setting connection strings or options in a way that does not require recompiling the application. Benefits of this include being able to change behavior in a production environment, or having different settings depending on the runtime environment, such as region deployment or testing slots. In .NET Framework applications, the built in and most common mechanism to customize an application is via the `ConfigurationManager` type. These are often set in the `app.config` file for desktop applications or `web.config` for ASP.NET applications. Historically, this was the only source that the `ConfigurationManager` knew about; however, with the release of .NET 4.7.1, it was updated to know about an extensible mechanism called ConfigurationBuilders that allow for composition of configuration sources. 
 
-By expanding the available sources for ConfigurationManager instances, an application can now bring in settings from whatever makes the most sense. When settings could only be set in app.config or web.config, it was easy to start committing secrets into the versioning system which greatly increases the risk of the secrets leaking. With ConfigurationBuilders, the secrets that need to be kept confidential can be stored in a secure location (such as Azure Key Vault), while the other settings can be pulled from sources that make the most sense, be it environment variables, AppService settings, or a file. 
+By expanding the available sources for `ConfigurationManager` instances, an application can now bring in settings from whatever makes the most sense. When settings could only be set in `app.config` or web.config, it was easy to start committing secrets into the versioning system which greatly increases the risk of the secrets leaking. With ConfigurationBuilders, the secrets that need to be kept confidential can be stored in a secure location (such as Azure Key Vault), while the other settings can be pulled from sources that make the most sense, be it environment variables, AppService settings, or a file. 
 
 The .NET Framework itself provides a framework from which other ConfigurationBuilders can be developed but doesn’t include any out of the box. In order to make use of this system, custom builders must be built, or can be chosen from those maintained here: https://github.com/aspnet/MicrosoftConfigurationBuilders.  
 
@@ -121,7 +136,7 @@ Install-Package Microsoft.Configuration.ConfigurationBuilders.Azure -Version 2.0
 Install-Package Microsoft.Configuration.ConfigurationBuilders.UserSecrets -Version 2.0.0-beta 
 ```
 
-This will update the web.config file to add a ConfigSection for configBuilders, wherein three builders are registered. One is for the environment variables, named Environment, another is for KeyVault, named AzureKeyVault, and the final is for user defined secrets called Secrets.
+This will update the `web.config` file to add a `ConfigSection` for configBuilders, wherein three builders are registered. One is for the environment variables, named Environment, another is for KeyVault, named AzureKeyVault, and the final is for user defined secrets called Secrets.
 
 Make the following modifications to the `web.config` so that the configuration builders are hooked up correctly:
 
@@ -180,22 +195,22 @@ Your `web.config` should now look like the one below:
 
 By adding the configBuilders, the app can then access any settings as it normally would, namely via ConfigurationManager.AppSettings[“settingName”]. This works as well for connection strings and is extensible to any custom configuration section. 
 
-### Create KeyVault and hook it up to ConfigurationManager 
+### Create `KeyVault` and hook it up to `ConfigurationManager` 
 
-One of the challenges with configuration is that often values that need to be kept secret end up as configuration values in plain text somewhere. This is a security vulnerability and by using ConfigurationBuilders, these sensitive values can be saved somewhere secure and pulled in when needed. Azure provides a system that allows for secure storage of values called KeyVault. The next step will be to add a KeyVault instance to our subscription and connect it to the application. 
+One of the challenges with configuration is that often values that need to be kept secret end up as configuration values in plain text somewhere. This is a security vulnerability and by using ConfigurationBuilders, these sensitive values can be saved somewhere secure and pulled in when needed. Azure provides a system that allows for secure storage of values called KeyVault. The next step will be to add a `KeyVault` instance to our subscription and connect it to the application. 
 
 In order to create the key vault instance run the following commands from the cloud shell:
 
 ```bash
 vaultName="shopvault$msftalias"
-az keyvault create --name $vaultName --resource-group $resourcegroupname --location $location 
+az `KeyVault` create --name $vaultName --resource-group $resourcegroupname --location $location 
 ```
 
 Now, create the secret and set the connection string to it:
 
 ```bash
 connectionString="Server=tcp:$servername.database.windows.net,1433;Database=$dbName;User ID=$serveradminname;Password=$serveradminpassword;Encrypt=true;Connection Timeout=30;" 
-az keyvault secret set --vault-name $vaultName --name "CatalogDBContext" --value "$connectionString" 
+az `KeyVault` secret set --vault-name $vaultName --name "CatalogDBContext" --value "$connectionString" 
 ```
 
 Now we must enable the webapp to access secrets with the `get` permission. In order to do this, we need the appId: 
@@ -207,7 +222,7 @@ appId=$(az ad sp list --display-name $webappname --query '[0].appId' --output ts
 This will return a table with the AppId which needs to be copied to a variable appId. Once that is done, we can set the policy: 
 
 ```bash
-az keyvault set-policy --name $vaultName --spn $appId --secret-permissions get   
+az `KeyVault` set-policy --name $vaultName --spn $appId --secret-permissions get   
 ```
 
 The final thing is to set the vault name as an AppSetting on the web service so that the application knows what vault to retrieve values from: 
@@ -305,7 +320,7 @@ Begin by updating the Log4Net configuration file `log4Net.xml` – replace the c
 </log4net> 
 ```
 
-Next, update the instrumentation key for AppInsights by opening ApplicationInsights.config and adding the InstrumentationKey element in the file with the value from step 5 in the setup steps for logging. 
+Next, update the instrumentation key for AppInsights by opening ApplicationInsights.config and adding the `InstrumentationKey` element in the file with the value from step 5 in the setup steps for logging. 
 
 ![image](./assets/lift-and-shift-workshop/logging_appInsights_instrumentationKey.png)
 
@@ -362,7 +377,7 @@ With the cache provisioned, we will now follow the basic steps outlined in our p
 
 Begin by opening the eShopLegacyWebForms solution in Visual Studio 2019, right clicking on the WebForms project and choosing Manage NuGet Packages. Click on Browse, search for and install Microsoft.Web.RedisSessionStateProvider by Microsoft.
 
-Along with the packages that are required to interact with the cache, the configuration block for the Session state provider will be added to your project’s Web.config file:
+Along with the packages that are required to interact with the cache, the configuration block for the Session state provider will be added to your project’s `web.config` file:
 
 ![image](./assets/lift-and-shift-workshop/session_webConfigSnippet.png)
 
@@ -380,7 +395,7 @@ Make the following changes to your configuration, replacing the values for host 
 </sessionState>
 ```
 
-Finally, we need to remove the following tag from your Web.config file:
+Finally, we need to remove the following tag from your `web.config` file:
 
 ```xml
 <sessionState mode="InProc"/>
