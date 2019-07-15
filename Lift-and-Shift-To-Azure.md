@@ -220,15 +220,15 @@ az webapp config appsettings set --resource-group $resourcegroupname --name $web
 
 At this point, the application is ready to be deployed. Since this lab is focused on app changes, we will use the simplest method of deployment - publishing directly from Visual Studio.  Right-click on the eShopLegacyWebForms project and choose Publish. From the Publish dialog, choose App Service, Select Existing and click "Create Profile".
 
-![image](./assets/lift-and-shift-workshop/configuration_PublishA.png)
+![image](./assets/lift-and-shift-workshop/configuration_PublishStep1.png)
 
 Next, ensure that you are logged in with the correct account on the top right of the next dialog, choose your Azure Subscription, highlight the web app and click ok and publish the web app to your App Service.
 
-![image](./assets/lift-and-shift-workshop/configuration_Publish2.png)
+![image](./assets/lift-and-shift-workshop/configuration_PublishStep2.png)
 
 Once your application deployment is completed, a browser window will open up and navigate to the deployed App Service. The window that will open will need to be refreshed once the deployment has succeeded. In the future, you can deploy the application by going back to the Publish dialog and choose the Publishing profile you have just created and click Publish.
 
-![image](./assets/lift-and-shift-workshop/configuration_Publish3.png)
+![image](./assets/lift-and-shift-workshop/configuration_PublishStep3.png)
 
 
 ## Logging
