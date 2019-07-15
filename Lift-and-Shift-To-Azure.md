@@ -125,10 +125,10 @@ This will update the web.config file to add a ConfigSection for configBuilders, 
 
 Make the following modifications to the `web.config` so that the configuration builders are hooked up correctly:
 
-1. Change the `vaultName` in the `AzureKeyVault` entry to `${KeyVaultName}`. This allows for substitution for the name of the vault. This way, we can configure a different vault for local, dev, or production use.
+1. Change the `[vaultName]` in the `AzureKeyVault` entry to `${KeyVaultName}`. This allows for substitution for the name of the vault. This way, we can configure a different vault for local, dev, or production use.
 1. Add an attribute `configBuilders` with the value of `Secrets,Environment,AzureKeyVault` to the `appSettings` and the `connectionStrings` nodes. This tells the configuraiton system which builder to use and the order to use.
 1. Add an empty key in the `appSettings` for `KeyVaultName`. By default, configuration builders will only replace values that already exist in the `appsettings`, so we need to add that so our vault name replacement in step 1 works.
-1. Replace the type for the `AzureKeyVault` with `eShopLegacyWebForms.OptionalKeyVaultConfigurationBuilder, eShopModernizedWebForms`. This is because there is currently a bug that has been fixed but not released allowing optional usage of key vault.
+1. Replace the type for the `AzureKeyVault` with `eShopLegacyWebForms.OptionalKeyVaultConfigurationBuilder, eShopLegacyWebForms`. This is because there is currently a bug that has been fixed but not released allowing optional usage of key vault.
 1. Add the following class to your project:
     ```csharp
     using Microsoft.Configuration.ConfigurationBuilders;
@@ -156,6 +156,7 @@ Make the following modifications to the `web.config` so that the configuration b
         } 
     } 
     ```
+1. Finally, add `optional="true"` to the `AzureKeyVault` entry.
 
 Your `web.config` should now look like the one below:
 
@@ -197,10 +198,10 @@ connectionString="Server=tcp:$servername.database.windows.net,1433;Database=$dbN
 az keyvault secret set --vault-name $vaultName --name "CatalogDBContext" --value "$connectionString" 
 ```
 
-Now we must enable the webapp to access secrets with the ‘get’ permission. In order to do this, we need the appId: 
+Now we must enable the webapp to access secrets with the `get` permission. In order to do this, we need the appId: 
 
 ```bash
-az ad sp list --display-name $webappname 
+appId=$(az ad sp list --display-name $webappname --query '[0].appId' --output tsv)
 ```
 
 This will return a table with the AppId which needs to be copied to a variable appId. Once that is done, we can set the policy: 
