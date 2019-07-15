@@ -15,7 +15,11 @@ The following section is supplementary and may require elevated permissions with
 
 ## Run the Legacy application
 
-This walkthrough will focus on the  `eShopLegacyWebForms`  application. Before continuing, please ensure this opens and runs without error. If Visual Studio notifies you that there are missing prerequisites, please install them. If running the application ends up with a yellow screen of death similar to:
+This walkthrough will focus on the  `eShopLegacyWebForms`  application. Before continuing, please ensure this opens and runs without error on your local machine. If Visual Studio notifies you that there are missing prerequisites, please install them.
+
+By default, the application uses mock data and needs to be switched to using the local database (which we'll migrate to the cloud during the course of the walkthrough).  Open `web.config` and change the `UseMockData="true"` to `UseMockData="false"`.
+
+If running the application ends up with a yellow screen of death similar to:
 
 ```
 Could not find a part of the path '[path]\eShopLegacyWebForms\bin\roslyn\csc.exe'
