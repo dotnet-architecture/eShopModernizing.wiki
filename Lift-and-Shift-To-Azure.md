@@ -203,14 +203,14 @@ In order to create the key vault instance run the following commands from the cl
 
 ```bash
 vaultName="shopvault$msftalias"
-az `KeyVault` create --name $vaultName --resource-group $resourcegroupname --location $location 
+az keyvault create --name $vaultName --resource-group $resourcegroupname --location $location 
 ```
 
 Now, create the secret and set the connection string to it:
 
 ```bash
 connectionString="Server=tcp:$servername.database.windows.net,1433;Database=$dbName;User ID=$serveradminname;Password=$serveradminpassword;Encrypt=true;Connection Timeout=30;" 
-az `KeyVault` secret set --vault-name $vaultName --name "CatalogDBContext" --value "$connectionString" 
+az keyvault secret set --vault-name $vaultName --name "CatalogDBContext" --value "$connectionString" 
 ```
 
 Now we must enable the webapp to access secrets with the `get` permission. In order to do this, we need the appId: 
@@ -222,7 +222,7 @@ appId=$(az ad sp list --display-name $webappname --query '[0].appId' --output ts
 This will return a table with the AppId which needs to be copied to a variable appId. Once that is done, we can set the policy: 
 
 ```bash
-az `KeyVault` set-policy --name $vaultName --spn $appId --secret-permissions get   
+az keyvault set-policy --name $vaultName --spn $appId --secret-permissions get   
 ```
 
 The final thing is to set the vault name as an AppSetting on the web service so that the application knows what vault to retrieve values from: 
