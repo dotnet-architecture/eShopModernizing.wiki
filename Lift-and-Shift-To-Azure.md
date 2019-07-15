@@ -222,7 +222,7 @@ At this point, the application is ready to be deployed. Since this lab is focuse
 
 ![image](./assets/lift-and-shift-workshop/configuration_PublishStep1.png)
 
-Next, ensure that you are logged in with the correct account on the top right of the next dialog, choose your Azure Subscription, highlight the web app and click ok and publish the web app to your App Service.
+Next, ensure that you are logged in with the correct account on the top right of the next dialog, choose your Azure Subscription, highlight the web app and click `OK` and then `Publish` the web app to your App Service.
 
 ![image](./assets/lift-and-shift-workshop/configuration_PublishStep2.png)
 
@@ -235,13 +235,11 @@ Once your application deployment is completed, a browser window will open up and
 
 There are many different logging frameworks available for .NET developers to use – including custom designed solutions. For this walkthrough, we have chosen to use the popular Log4Net framework. Log4Net is designed to use log levels and appenders.  The legacy applications in this walkthrough are configured to use a filesystem-based appender for all log levels. 
 
-You can mix and match which appenders are active for which log levels.  If you are unfamiliar with this approach to logging in .NET apps please take a look at the Log4Net documentation before proceeding. 
+You can mix and match which appenders are active for which log levels.  If you are unfamiliar with this approach to logging in .NET apps please take a look at the [Log4Net](https://logging.apache.org/log4net/) documentation before proceeding. 
 
 ### Create Azure Resources
 
-Open the Azure Cloud Shell to begin.
-
-From the dropdown, choose bash and then run the following commands: 
+Go back to the Cloud Shell and run the following commands:
 
 1. Create a blob storage account:
 ```bash
@@ -281,7 +279,7 @@ Notice the messages in the log file (DEBUG/INFO, etc. are log levels):
 
 ### Logging to Blob Storage & AppInsights 
 
-Begin by updating the Log4Net configuration file log4Net.xml – replace the contents of the file with these 2 new appender configurations. For this example, replace YourStorageAccountConnectionString with the value from step 3 in the setup steps for Logging. 
+Begin by updating the Log4Net configuration file `log4Net.xml` – replace the contents of the file with these 2 new appender configurations. For this example, replace YourStorageAccountConnectionString with the value from step 3 in the setup steps for Logging. 
 
 ```xml
 <log4net> 
