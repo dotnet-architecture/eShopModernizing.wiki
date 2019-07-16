@@ -19,7 +19,7 @@ This walkthrough will focus on the  `eShopLegacyWebForms`  application. Before c
 
 By default, the application uses mock data and needs to be switched to using the local database (which we'll migrate to the cloud during the course of the walkthrough).  Open `web.config` and change the `UseMockData="true"` to `UseMockData="false"`.
 
-If running the application ends up with a yellow screen of death similar to:
+If running the application ends up with a standard ASP.NET error screen such as:
 
 ```
 Could not find a part of the path '[path]\eShopLegacyWebForms\bin\roslyn\csc.exe'
@@ -215,7 +215,7 @@ az keyvault create --name $vaultName --resource-group $resourcegroupname --locat
 Now, create the secret and set the connection string to it:
 
 ```bash
-connectionString="Server=tcp:$servername.database.windows.net,1433;Database=$dbName;User ID=$serveradminname;Password=$serveradminpassword;Encrypt=true;Connection Timeout=30;" 
+connectionString="Server=tcp:$servername.database.windows.net,1433;Database=$dbname;User ID=$serveradminname;Password=$serveradminpassword;Encrypt=true;Connection Timeout=30;" 
 az keyvault secret set --vault-name $vaultName --name "CatalogDBContext" --value "$connectionString" 
 ```
 
