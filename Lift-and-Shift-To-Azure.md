@@ -31,6 +31,7 @@ Open the NuGet Package Manager Console (`Tools->NuGet Package Manager->Package M
 Update-Package -reinstall
 ```
 
+If you see a prompt to replace a file, ensure you do *NOT* replace those files; it will break the site if you do.
 
 ## Initial Setup
 
