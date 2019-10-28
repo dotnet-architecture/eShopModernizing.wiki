@@ -35,11 +35,11 @@ We recommend that you clone the lab repository in advance of the session. To clo
 
 We recommend a short local path like c:\dev, some systems will have a maximum path character limitation configured.  Click clone to download the solution. The default view will show you a list of all items downloaded in the Folder view. Open the Solution eShopLegacyWebForms.sln. 
 
-![image](/assets/lift-and-shift-workshop/openthesolution.png)
+![image](./assets/lift-and-shift-workshop/openthesolution.png)
 
 If you are using a fresh installation of Visual Studio 2019 you may be prompted to install extra components, if you see this dialog, click Install. 
 
-![image](/assets/lift-and-shift-workshop/installextracomponents.png)
+![image](./assets/lift-and-shift-workshop/installextracomponents.png)
 
 ## Lab Activities
 
@@ -47,10 +47,6 @@ If you are using a fresh installation of Visual Studio 2019 you may be prompted 
 - [Configuration](#configuration)
 - [Logging](#logging)
 - [Session](#session)
-
-The following section is supplementary and may require elevated permissions within your subscription. During the workshop, this section will be presented to the audience by the presenters. Directions are included if you wish to configure Managed Identity afterward.
-
-- [Managed Identity](#managed-identity)
 
 ## Run the Legacy application
 
@@ -517,101 +513,6 @@ Launch the website and your Session state is now offloaded to Azure Cache for Re
 ### Checkpoint Reached
 
 Congratulations! You have reached the end of the self-paced lab activities.  Please sync up with your cohort and help ensure everyone has completed their changes. The remaining lab activities will be instructor led.
-
-
-## Managed Identity
-
-> This sample is intended to showcase a possible use of Managed Identity. There are [plans](https://devblogs.microsoft.com/dotnet/introducing-the-new-microsoftdatasqlclient/) to incorporate Managed Identity into SqlClient which will simplify some of these steps. A couple caveats to keep in mind:
-> - This sets the application up to be an admin on the SQL server. In order to follow security best practices see the discussion [here](https://docs.microsoft.com/en-us/azure/app-service/app-service-web-tutorial-connect-msi#grant-database-access-to-identity). These directions require collaboration with an AD admin to set up the security groups, so it is out of scope for this walkthrough.
-> - In order to set the access token we must manage the `SqlConnection` object manually for each DbContext instance. This may not be desired in production where SQL connections may be pooled.
-> - Retrieving the access token is an async operation, which must be resolved in a synchronous way due to `DbContext` design. The token is cached so most of the time it will not cause issues, but there is the chance of a deadlock due to the mixture of async and syncronous code.
-
-Managed identity is a feature of many services in Azure, including AppService.  This feature is designed to provide a strong identity to a resource that can be used to authorize it against specific resources. The benefit of using this rather than a custom service principal is that the system manages the lifetime of this identity and ties it directly to the resource it identifies. An application running in AppService that has Managed Identity turned on can then take advantage of this to authorize access to resources such as storage accounts, SQL server, and events (for a full list of available resources, see [here](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/services-support-managed-identities)). For this part of the workshop, we will update the application to use Managed Identity to connect to SQL server so connection strings do not need to be stored anywhere.
-
-### Application changes
-
-In order to use managed identity in the application for SQL access, we must use access tokens instead of connection strings. This is only available in .NET Framework 4.6+. In order to use an access token for SQL access instead of a connection string, we need to change the constructor of the context to accept a token provider and then construct a SQL connection from that. First, let's add the factory methods to get an access token:
-
-```csharp
-using Microsoft.Azure.Services.AppAuthentication;
-using System.Configuration;
-using System.Data.SqlClient;
-
-namespace eShopLegacyWebForms
-{
-    public interface ISqlConnectionFactory
-    {
-        SqlConnection CreateConnection();
-    }
-
-    public class ManagedIdentitySqlConnectionFactory : ISqlConnectionFactory
-    {
-        private readonly AzureServiceTokenProvider _provider;
-
-        public ManagedIdentitySqlConnectionFactory()
-        {
-            _provider = new AzureServiceTokenProvider();
-        }
-
-        public SqlConnection CreateConnection()
-        {
-            return new SqlConnection
-            {
-                AccessToken = AccessToken,
-                ConnectionString = ConfigurationManager.ConnectionStrings["CatalogDBContext"].ConnectionString
-            };
-        }
-
-        private string AccessToken
-            => _provider.GetAccessTokenAsync("https://database.windows.net/").ConfigureAwait(false).GetAwaiter().GetResult();
-    }
-
-    public class AppSettingsSqlConnectionFactory : ISqlConnectionFactory
-    {
-        public SqlConnection CreateConnection()
-        {
-            return new SqlConnection
-            {
-                ConnectionString = ConfigurationManager.ConnectionStrings["CatalogDBContext"].ConnectionString
-            };
-        }
-    }
-}
-```
-
-Now, we need to update the database context. Find `CatalogDBContext` and replace the constructor with the following:
-
-```csharp
-public CatalogDBContext(ISqlConnectionFactory provider)
-    : base(provider.CreateConnection(), true)
-{
-}
-```
-
-One final application change is to update the dependency injection in `ApplicationModule` to register the managed identity SQL connection factory instead of using AppSettings:
-
-```csharp
-builder.RegisterType<ManagedIdentitySqlConnectionFactory>()
-    .As<ISqlConnectionFactory>()
-    .SingleInstance();
-```
-
-Now  publish these changes to your web app.
-
-### Azure infrastructure
-
-In the setup, we already turned on managed identity for the application and stored the service principal ID as `$appId`. Now, we need to do two things:
-
-1. Add the application to SQL server:
-  ```bash
-  az sql server ad-admin create --resource-group $resourcegroupname --server-name $servername --display-name $adminuser --object-id $appId
-  ```
-2. Update the connection string. It doesn't have any secrets now, so it doesn't need to be in KeyVault:
-  ```bash
-  az webapp config connection-string set --resource-group $resourcegroupname --name $webappname --settings CatalogDBContext="Server=tcp:${servername}.database.windows.net,1433;Database=${dbname};" --connection-string-type SQLAzure
-  ```
-
-At this point, you can test the app again and use the Azure Portal to confirm that the connectionString was successfully updated.
 
 ## Cleanup
 
