@@ -19,9 +19,9 @@ You will need access to an Azure Subscription with permission to create Azure re
 
 ### Azure PowerShell
 
-Now that you have a Windows development environment with a fully updated version of Visual Studio 2019, [install Azure PowerShell 2.6 on Windows](https://docs.microsoft.com/en-us/powershell/azure/install-az-ps?view=azps-2.6.0).
+Now that you have a Windows development environment with a fully updated version of Visual Studio 2019, [install Azure PowerShell on Windows](https://docs.microsoft.com/en-us/powershell/azure/install-az-ps?view=azps-2.6.0).
 
-Verify that your Azure PoweShell installation is working by running the following command from a Windows PowerShell terminal.
+Verify that your Azure PowerShell installation is working by running the following command from a Windows PowerShell terminal.
 
     Connect-AzAccount
 
@@ -35,7 +35,7 @@ We recommend that you clone the lab repository in advance of the session. To clo
 
 We recommend a short local path like c:\dev, some systems will have a maximum path character limitation configured.  Click clone to download the solution. The default view will show you a list of all items downloaded in the Folder view. Open the Solution eShopLegacyWebForms.sln. 
 
-![image](./assets/lift-and-shift-workshop/openthesolution.PNG)
+![image](./assets/lift-and-shift-workshop/openthesolution.png)
 
 If you are using a fresh installation of Visual Studio 2019 you may be prompted to install extra components, if you see this dialog, click Install. 
 
@@ -73,7 +73,7 @@ Update-Package -reinstall
 
 ## Initial Setup - Creating Azure Resources
 
-In order to walkthrough the process of migrating an ASP.NET application to Azure AppSevice, we will be using the eShopModernizing project available on GitHub. This project has a sample of a WCF, ASP.NET WebForms, and ASP.NET MVC project with a before (marked as legacy) and after (marked as modernized). We will focus on modernizing the WebForms in the walkthrough, but the sample has both of the ASP.NET applications updated to use the more cloud ready patterns discussed in the walkthrough. 
+In order to walkthrough the process of migrating an ASP.NET application to Azure AppService, we will be using the eShopModernizing project available on GitHub. This project has a sample of a WCF, ASP.NET WebForms, and ASP.NET MVC project with a before (marked as legacy) and after (marked as modernized). We will focus on modernizing the WebForms in the walkthrough, but the sample has both of the ASP.NET applications updated to use the more cloud ready patterns discussed in the walkthrough. 
 
 ### Getting started with Azure PowerShell 2.6
 
@@ -149,7 +149,7 @@ Set-AzWebApp -AssignIdentity $true -Name $webappname -ResourceGroupName $resourc
 ```
 
 
-Using the following commands, create a SQL Database server, add a firewall rule to allow access from other Azure service, and create a SQL database. 
+Using the following commands, create a SQL Database server, add a firewall rule to allow access from other Azure services, and create a SQL database. 
 
 > Some commands may take a few minutes to complete once you start them
 
@@ -171,17 +171,17 @@ Now create an Azure Cache for Redis
 New-AzRedisCache -ResourceGroupName $resourcegroupname -Name $rediscachename -Location $location -Sku Basic -Size c1
 ```
 
-> Checkpoint! Review the resources you have created in the Azure Portal
+> Checkpoint! Review the resources you have created in the Azure Portal.
 
 ## Configuration
 
-In this walkthrough, we will look at updating the .NET configuration system to take advantage of ConfigurationBuilders, why it matters, and how to use them to easily pull secrets from Azure KeyVault. Launch Visual Studio 2019 and open the eShopLegacyWebForms solution to begin.
+In this walkthrough, we will look at updating the .NET configuration system to take advantage of ConfigurationBuilders, why it matters, and how to use them to easily pull secrets from Azure Key Vault. Launch Visual Studio 2019 and open the eShopLegacyWebForms solution to begin.
 
 ### Background 
 
-Configuration is central to building an app in a way that allows its dependencies to vary based on the environment it is deployed to. In .NET Framework applications, the built in and most common mechanism to customize app configuration is via the `ConfigurationManager` type. These are often set in the `app.config` file for desktop apps or `web.config` for ASP.NET web apps. Historically, this was the only source that the `ConfigurationManager` knew about; however, with the release of .NET 4.7.1, it was updated to know about an extensible mechanism called ConfigurationBuilders that allow for composition of configuration sources. 
+Configuration is central to building an app in a way that allows its dependencies to vary based on the environment it is deployed to. In .NET Framework applications, the built-in and most common mechanism to customize app configuration is via the `ConfigurationManager` type. These are often set in the `app.config` file for desktop apps or `web.config` for ASP.NET web apps. Historically, this was the only source that the `ConfigurationManager` knew about; however, with the release of .NET 4.7.1, it was updated to know about an extensible mechanism called ConfigurationBuilders that allow for composition of configuration sources. 
 
-By expanding the available sources for `ConfigurationManager`, an app can now bring in settings from other sources. When settings could only be set in `app.config` or web.config, it was easy to start committing secrets into the code repository which greatly increases the risk of secrets leaking. With ConfigurationBuilders, the secrets that need to be kept confidential can be stored in a secure location (such as Azure Key Vault), while the other settings can be pulled from sources like environment variables, AppService settings, or a file. 
+By expanding the available sources for `ConfigurationManager`, an app can now bring in settings from other sources. When settings could only be set in `app.config` or `web.config`, it was easy to start committing secrets into the code repository which greatly increases the risk of secrets leaking. With ConfigurationBuilders, the secrets that need to be kept confidential can be stored in a secure location (such as Azure Key Vault), while the other settings can be pulled from sources like environment variables, AppService settings, or a file. 
 
 The .NET Framework itself provides a framework from which other ConfigurationBuilders can be developed, but does not include any providers out of the box. In order to make use of this system, custom builders must be built, or can be chosen from those maintained here: https://github.com/aspnet/MicrosoftConfigurationBuilders.  
 
@@ -208,7 +208,7 @@ Install-Package Microsoft.Configuration.ConfigurationBuilders.Azure -Version 2.0
 Install-Package Microsoft.Configuration.ConfigurationBuilders.UserSecrets -Version 2.0.0-beta 
 ```
 
-This will update the `web.config` file to add a `ConfigSection` for configBuilders, wherein three builders are registered. One is for the environment variables, named Environment, another is for KeyVault, named AzureKeyVault, and the final is for user defined secrets called Secrets.
+This will update the `web.config` file to add a `ConfigSection` for configBuilders, wherein three builders are registered. One is for the environment variables, named Environment, another is for Key Vault, named AzureKeyVault, and the final is for user defined secrets called Secrets.
 
 Make the following modifications to the `web.config` to configure the added ConfigurationBuilders:
 
@@ -267,7 +267,7 @@ Your `web.config` should now look like the one below:
   </connectionStrings> 
   <appSettings configBuilders="Secrets,Environment,AzureKeyVault"> 
     <add key="KeyVaultName" value="" /> 
-    <add key="UseMockData" value="true" /> 
+    <add key="UseMockData" value="false" /> 
     <add key="UseCustomizationData" value="false" />
   </appSettings> 
 ```
@@ -276,7 +276,7 @@ By adding the configBuilders, the app can then access any settings as it normall
 
 ### Create `KeyVault` and hook it up to `ConfigurationManager` 
 
-One of the challenges with configuration is that often values that need to be kept secret end up as configuration values in plain text somewhere. This is a security vulnerability and by using ConfigurationBuilders, these sensitive values can be saved somewhere secure and pulled in when needed. Azure provides a system that allows for secure storage of values called KeyVault. The next step will be to add a `KeyVault` instance to our subscription and connect it to the application. 
+One of the challenges with configuration is that often values that need to be kept secret end up as configuration values in plain text somewhere. This is a security vulnerability and by using ConfigurationBuilders, these sensitive values can be saved somewhere secure and pulled in when needed. Azure provides a system that allows for secure storage of values called Key Vault. The next step will be to add a `KeyVault` instance to our subscription and connect it to the application. 
 
 In order to create the key vault instance run the following commands from the cloud shell
 
@@ -388,7 +388,7 @@ Notice the messages in the log file (DEBUG/INFO, etc. are log levels):
 
 ### Logging to Blob Storage & AppInsights 
 
-It is fairly common to find legacy applications using popular logging frameworks to write to a local filesystem or a UNC path. Because these approaches do not guarantee log durability when deployd to Azure App Service, we will now update the application to make use of [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/) to hold our log files and send them to [Application Insights](https://docs.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview). 
+It is fairly common to find legacy applications using popular logging frameworks to write to a local filesystem or a UNC path. Because these approaches do not guarantee log durability when deployed to Azure App Service, we will now update the application to make use of [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/) to hold our log files and send them to [Application Insights](https://docs.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview). 
 
 For our sample application, we will be updating an application that was configured to use Log4Net. Begin by updating the Log4Net configuration file `log4Net.xml` – replace the contents of the file with these 2 new appender configurations. For this example, replace YourStorageAccountConnectionString with the value from step 3 in the setup steps for Logging. 
 
@@ -460,7 +460,7 @@ The presenter will provide a guided recap of this section at the end of the allo
 
 ## Session
 
-It was a common for developers to rely heavily upon Session when developing older applications. The default configuration for Session is to store it in memory on the server that runs the app. The default configure, InProc, does not permit horizontal scaling if your application is using Session. This was often worked around by using sticky session / session affinity. That solution does not support multi-region AppService deployments.
+It was a common for developers to rely heavily upon Session when developing older applications. The default configuration for Session is to store it in memory on the server that runs the app. The default configuration, InProc, does not permit horizontal scaling if your application is using Session. This was often worked around by using sticky session / session affinity. That solution does not support multi-region AppService deployments.
 
 There are several easy to implement providers that allow you to offload Session to a backing store that allows for scaling – including SQL Databases and Redis Cache. For this walkthrough we will configure an Azure Redis Cache and update the application to offload Session persistence to it.
 
