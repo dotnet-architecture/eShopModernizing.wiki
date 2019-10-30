@@ -35,7 +35,7 @@ We recommend that you clone the lab repository in advance of the session. To clo
 
 We recommend a short local path like c:\dev, some systems will have a maximum path character limitation configured.  Click clone to download the solution. The default view will show you a list of all items downloaded in the Folder view. Open the Solution eShopLegacyWebForms.sln. 
 
-![image](./assets/lift-and-shift-workshop/openthesolution.png)
+![image](./assets/lift-and-shift-workshop/openthesolution.PNG)
 
 If you are using a fresh installation of Visual Studio 2019 you may be prompted to install extra components, if you see this dialog, click Install. 
 
