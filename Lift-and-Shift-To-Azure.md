@@ -75,9 +75,9 @@ Update-Package -reinstall
 
 In order to walkthrough the process of migrating an ASP.NET application to Azure AppService, we will be using the eShopModernizing project available on GitHub. This project has a sample of a WCF, ASP.NET WebForms, and ASP.NET MVC project with a before (marked as legacy) and after (marked as modernized). We will focus on modernizing the WebForms in the walkthrough, but the sample has both of the ASP.NET applications updated to use the more cloud ready patterns discussed in the walkthrough. 
 
-### Getting started with Azure PowerShell 2.6
+### Getting started with Azure PowerShell 
 
-For this part of the workshop, we will be using Azure PowerShell 2.6 to provision resources. Launch a Windows PowerShell window and log into your Azure Subscription.
+For this part of the workshop, we will be using Azure PowerShell to provision resources. Launch a Windows PowerShell window and log into your Azure Subscription.
 
     Connect-AzAccount
 
