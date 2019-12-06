@@ -1,4 +1,4 @@
-# ASP.NET Lift & Shift Workshop  
+# ASP.NET to Azure App Service Migration Workshop
 
 ## Workshop Overview 
 
