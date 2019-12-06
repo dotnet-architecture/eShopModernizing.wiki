@@ -19,4 +19,4 @@
   * [Adding Kubernetes Support](./25.-Adding-Kubernetes-Support)
   * [Deploying to Azure](26.-Deploying-to-Azure)
   * [Quirks and Known Bugs](27.-Quirks-and-Known-Bugs)
-* [Lift and Shift to App Service](Lift-and-Shift-To-Azure)
+* [ASP.NET-to-Azure-App-Service-Migration-Workshop](./ASP.NET-to-Azure-App-Service-Migration-Workshop)
