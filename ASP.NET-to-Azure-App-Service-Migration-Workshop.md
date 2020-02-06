@@ -62,7 +62,14 @@ If running the application shows a standard ASP.NET error screen such as:
 Could not find a part of the path '[path]\eShopLegacyWebForms\bin\roslyn\csc.exe'
 ```
 
-This means you have never installed the package before. Due to a bug in the package, it won't be picked up until after a restart of Visual Studio. Please close and reopen Visual Studio if you hit this error.
+Open the NuGet Package Manager Console (`Tools->NuGet Package Manager->Package Manager Console`) and run the following command. 
+> If you see a prompt to replace a file, ensure you do *NOT* replace those files; it will break the site if you do.
+
+```
+Update-Package -reinstall
+```
+
+
 
 ## Initial Setup - Creating Azure Resources
 
