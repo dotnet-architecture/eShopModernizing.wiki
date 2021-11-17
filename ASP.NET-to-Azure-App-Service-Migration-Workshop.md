@@ -9,7 +9,7 @@ Please complete the [Prerequisites](#prerequisites) before the lab. Some of the 
 ## Prerequisites
 
 ### Windows and Visual Studio
-The lab activities are designed around a .NET Framework web app on Windows.  Please ensure that you have a development environment that has Windows 10 and [Visual Studio 2019](https://visualstudio.microsoft.com/vs/) with the latest updates. 
+The lab activities are designed around a .NET Framework web app on Windows.  Please ensure that you have a development environment that has Windows 10 and [Visual Studio 2022](https://visualstudio.microsoft.com/vs/) with the latest updates (Visual Studio 2019 should also work). 
 
 If you are working from a Mac or Linux environment, we suggest you create a Virtual Machine with Windows for this lab. If you have never created a Virtual Machine, [this Microsoft Learning module](https://docs.microsoft.com/en-us/learn/modules/create-windows-virtual-machine-in-azure/1-introduction) will teach you how.  Be sure to create the Virtual Machine in your Azure Subscription and not in the lab sandbox.
 
@@ -19,7 +19,7 @@ You will need access to an Azure Subscription with permission to create Azure re
 
 ### Azure PowerShell
 
-Now that you have a Windows development environment with a fully updated version of Visual Studio 2019, [install Azure PowerShell on Windows](https://docs.microsoft.com/en-us/powershell/azure/install-az-ps?view=azps-2.6.0).
+Now that you have a Windows development environment with a fully updated version of Visual Studio 2022, [install Azure PowerShell on Windows](https://docs.microsoft.com/en-us/powershell/azure/install-az-ps?view=azps-2.6.0).
 
 Verify that your Azure PowerShell installation is working by running the following command from a Windows PowerShell terminal.
 
@@ -29,7 +29,7 @@ Choose the credentials that correspond to your Azure Subscription and you should
 
 ### Clone the Repository
 
-We recommend that you clone the lab repository in advance of the session. To clone it, launch Visual Studio 2019 and choose Clone or check out code. Specify the following URL for the Repository location field
+We recommend that you clone the lab repository in advance of the session. To clone it, launch Visual Studio 2022 and choose Clone or check out code. Specify the following URL for the Repository location field
 
     https://github.com/dotnet-architecture/eShopModernizing.git
 
@@ -37,7 +37,7 @@ We recommend a short local path like c:\dev, some systems will have a maximum pa
 
 ![image](./assets/lift-and-shift-workshop/openthesolution.PNG)
 
-If you are using a fresh installation of Visual Studio 2019 you may be prompted to install extra components, if you see this dialog, click Install. 
+If you are using a fresh installation of Visual Studio 2022 you may be prompted to install extra components, if you see this dialog, click Install. 
 
 ![image](./assets/lift-and-shift-workshop/installextracomponents.png)
 
@@ -175,7 +175,7 @@ New-AzRedisCache -ResourceGroupName $resourcegroupname -Name $rediscachename -Lo
 
 ## Configuration
 
-In this walkthrough, we will look at updating the .NET configuration system to take advantage of ConfigurationBuilders, why it matters, and how to use them to easily pull secrets from Azure Key Vault. Launch Visual Studio 2019 and open the eShopLegacyWebForms solution to begin.
+In this walkthrough, we will look at updating the .NET configuration system to take advantage of ConfigurationBuilders, why it matters, and how to use them to easily pull secrets from Azure Key Vault. Launch Visual Studio 2022 and open the eShopLegacyWebForms solution to begin.
 
 ### Background 
 
@@ -378,7 +378,7 @@ $appinsights.Properties.InstrumentationKey
 
 ### Update eShopLegacyWebForms Solution logging configuration 
 
-Open the web app using Visual Studio 2019, run it and navigate through the site.  Open the folder that the solution is running from, find the logs directory and review the output of the local log file appender. These files will be located under the WebForms project file in the logFiles directory. 
+Open the web app using Visual Studio 2022, run it and navigate through the site.  Open the folder that the solution is running from, find the logs directory and review the output of the local log file appender. These files will be located under the WebForms project file in the logFiles directory. 
 
 ![image](./assets/lift-and-shift-workshop/logging_logFiles-folder.png)
 
@@ -480,7 +480,7 @@ You may move on to configuring the application to use the Azure Cache for Redis 
 
 With the cache provisioned, we will now follow the basic steps outlined in our public documentation on the ASP.NET Session State Provider for Azure Cache for Redis.
 
-> Begin by opening the eShopLegacyWebForms solution in Visual Studio 2019, right clicking on the WebForms project and choosing Manage NuGet Packages. Click on Browse, search for and install Microsoft.Web.RedisSessionStateProvider by Microsoft.
+> Begin by opening the eShopLegacyWebForms solution in Visual Studio 2022, right clicking on the WebForms project and choosing Manage NuGet Packages. Click on Browse, search for and install Microsoft.Web.RedisSessionStateProvider by Microsoft.
 
 Along with the packages that are required to interact with the cache, the configuration block for the Session state provider will be added to your project’s `web.config` file:
 
