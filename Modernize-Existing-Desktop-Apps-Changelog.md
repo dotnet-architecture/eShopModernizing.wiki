@@ -1,4 +1,4 @@
-## eBook -  Modernizing Desktop Apps on Windows 10 with .NET 5
+## eBook -  Modernizing Desktop Apps on Windows with .NET 6
 
 ### Release 6.0 (2021-12-17)
 
