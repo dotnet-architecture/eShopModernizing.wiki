@@ -1,6 +1,6 @@
 ## eBook -  Modernizing Desktop Apps on Windows with .NET 6
 
-### Release 6.0 (2021-12-17)
+### Release 1.0.2 (2021-12-17)
 
 *Reference commits :* [1a5c070](https://github.com/dotnet/docs/pull/26643/commits/1a5c070782186a68f7f35849ec70b9427995998a), [8676ab8](https://github.com/dotnet/docs/pull/26643/commits/8676ab8c651c309d5d56fd5caf7860315517723a), [d49e9a2](https://github.com/dotnet/docs/pull/26643/commits/d49e9a2653a1c73120a67b6b9192e05afdcb8f8c), [2b6f271](https://github.com/dotnet/docs/pull/26643/commits/2b6f2716c20b92e8f9995e94348eae1e7a8510c0), [4c6cc7e](https://github.com/dotnet/docs/pull/26643/commits/4c6cc7eaccaeb965e847a23dc3120c6295d974b6), [6aa7042](https://github.com/dotnet/docs/pull/26643/commits/6aa7042636629ba521b2b5f5ca43fd60f7c053dd), [a750cf8](https://github.com/dotnet/docs/pull/26643/commits/a750cf88053610ffc1dcaaf04a1dbdd33d02853e)
 
